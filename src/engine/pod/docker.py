@@ -103,9 +103,11 @@ class DockerConnector(BaseConnector):
             self._event_handler(
                 Event(
                     source_name=self.name,
-                    event_type=EventType.ADD_PROFILE
-                    if event["Action"] == "start"
-                    else EventType.REMOVE_PROFILE,
+                    event_type=(
+                        EventType.ADD_PROFILE
+                        if event["Action"] == "start"
+                        else EventType.REMOVE_PROFILE
+                    ),
                     event_data=terminal_profile,
                     event_message=container_name,
                 )

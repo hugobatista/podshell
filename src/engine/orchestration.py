@@ -44,9 +44,9 @@ class Orchestrator:
             )
 
             # add  the terminal connector to the dict of available connectors
-            self.terminal_configurators[
-                terminal_configurator.name
-            ] = terminal_configurator
+            self.terminal_configurators[terminal_configurator.name] = (
+                terminal_configurator
+            )
 
     def _init_pod_connectors(self):
         """Inits the pod connectors list"""
