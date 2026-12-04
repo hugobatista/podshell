@@ -1,7 +1,7 @@
 import logging
 import threading
 import time
-from typing import Callable
+from collections.abc import Callable
 
 from engine.events import Event, EventType
 

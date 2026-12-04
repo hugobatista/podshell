@@ -1,5 +1,6 @@
 import logging
-from typing import Callable
+from collections.abc import Callable
+from typing import ClassVar
 
 from engine.events import Event, EventType
 
@@ -13,17 +14,17 @@ from .terminal.configuration import BaseConfigurator as TerminalBaseConfigurator
 class Orchestrator:
     """Represents the orchestrator between the pod connectors and the terminal configurators"""
 
-    _pod_connector_types = [DockerConnector, SSHConnector]
-    _terminal_configurator_types = [
+    _pod_connector_types: ClassVar[list[type]] = [DockerConnector, SSHConnector]
+    _terminal_configurator_types: ClassVar[list[type]] = [
         windowsterminal.WindowsTerminalConfigurator,
         iterm2.ITerm2Configurator,
     ]
     # a dictionary (key: pod connector name, value: pod connector instance)
-    pod_connectors: dict[str, PodBaseConnector] = {}
+    pod_connectors: ClassVar[dict[str, PodBaseConnector]] = {}
     """A dictionary (key: pod connector name, value: pod connector instance)"""
 
     # a dictionary (key: terminal configurator name, value: terminal configurator instance)
-    terminal_configurators: dict[str, TerminalBaseConfigurator] = {}
+    terminal_configurators: ClassVar[dict[str, TerminalBaseConfigurator]] = {}
     """A dictionary (key: terminal configurator name, value: terminal configurator instance)"""
 
     _logger = logging.getLogger(__name__)

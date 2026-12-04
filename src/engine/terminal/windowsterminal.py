@@ -115,7 +115,7 @@ class WindowsTerminalConfigurator(BaseConfigurator):
                 return settings_file_path
 
         except subprocess.CalledProcessError as e:
-            raise Exception(
+            raise RuntimeError(
                 "Windows Terminal settings file not found"
                 "and package family name could not be determined"
             ) from e
@@ -267,7 +267,7 @@ class WindowsTerminalConfigurator(BaseConfigurator):
     def backup(self) -> None:
         """Backup the settings.json file and deletes backups longer than 7 days"""
         if self._settings_file_path is None:
-            raise Exception("Windows Terminal settings file not found")
+            raise RuntimeError("Windows Terminal settings file not found")
 
         # Generate the backup file name
         backup_file_path = re.sub(
@@ -295,14 +295,14 @@ class WindowsTerminalConfigurator(BaseConfigurator):
 
     def _save(self, settings) -> None:
         if self._settings_file_path is None:
-            raise Exception("Windows Terminal settings file not found")
+            raise RuntimeError("Windows Terminal settings file not found")
         # Convert the settings object to JSON and write it to the file
         with open(self._settings_file_path, "w") as settings_file:
             json.dump(settings, settings_file, indent=4)
 
     def _get_settings(self) -> dict:
         if self._settings_file_path is None:
-            raise Exception("Windows Terminal settings file not found")
+            raise RuntimeError("Windows Terminal settings file not found")
         # Read the current JSON content
         with open(self._settings_file_path, "r") as settings_file:
             current_settings = json.load(settings_file)

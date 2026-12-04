@@ -1,5 +1,6 @@
 import datetime
 import logging
+from typing import ClassVar
 
 from PySide6.QtGui import QAction, QIcon
 from PySide6.QtWidgets import (
@@ -35,8 +36,8 @@ class LogWindow(QWidget):
 class App:
     """Represents the UI App"""
 
-    _terminal_actions: list[QAction] = []
-    _pod_actions: list[QAction] = []
+    _terminal_actions: ClassVar[list[QAction]] = []
+    _pod_actions: ClassVar[list[QAction]] = []
     _logger = logging.getLogger(__name__)
 
     def __init__(self):

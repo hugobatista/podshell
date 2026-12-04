@@ -38,7 +38,6 @@ class BaseConfigurator:
         self, profiles: list[TerminalProfile], group_name: str | None = None
     ) -> None:
         """Adds profiles to the configuration. If group_name is not None, the profiles will be added to the group."""
-        pass
 
     def remove_profile(self, profile_name: str) -> None:
         """Remove a profile from the configuration."""
@@ -46,12 +45,9 @@ class BaseConfigurator:
 
     def remove_profiles(self, profile_names: list[str]) -> None:
         """Remove a list of profiles from the configuration."""
-        pass
 
     def remove_group(self, group_name: str) -> None:
         """Remove a group from the configuration."""
-        pass
 
     def backup(self) -> None:
         """Backup the configuration."""
-        pass

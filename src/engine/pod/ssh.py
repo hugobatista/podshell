@@ -1,8 +1,8 @@
 import logging
 import os
-from sys import platform
 import time
-from typing import Callable
+from collections.abc import Callable
+from sys import platform
 
 import utils
 from engine.events import Event, EventType

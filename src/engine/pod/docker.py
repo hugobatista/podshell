@@ -1,7 +1,7 @@
 import logging
+from collections.abc import Callable
 from os import path
 from sys import platform
-from typing import Callable
 
 import docker  # type: ignore
 import docker.utils  # type: ignore
@@ -42,7 +42,7 @@ class DockerConnector(BaseConnector):
         """
         try:
             return self._get_docker_client().ping()
-        except Exception:
+        except Exception:  # noqa: BLE001 - any failure means the daemon is unreachable
             return False
 
     def _get_command(self, container_name):
@@ -71,7 +71,7 @@ class DockerConnector(BaseConnector):
                         self._logger.debug(
                             "Found docker socket in user's home directory"
                         )
-                        kwargs["base_url"] = "unix://{}".format(socket_path)
+                        kwargs["base_url"] = f"unix://{socket_path}"
                 return docker.DockerClient(**kwargs)
         else:
             return self._docker_client
@@ -139,7 +139,7 @@ class DockerConnector(BaseConnector):
             ):
                 if self.terminated:
                     break
-                logging.debug("Docker event: %s", str(event))
+                self._logger.debug("Docker event: %s", str(event))
                 self._handle_docker_event(event)
 
             # close the docker client.
