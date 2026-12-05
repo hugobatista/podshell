@@ -46,12 +46,12 @@ python -m pip install -r requirements.txt
 ```
 To run the gui version, run:
 ```bash
-python main.py
+python src/main.py
 ```
 
 To run the console version, run:
 ```bash
-python console.py
+python src/console.py
 ```
 ### Build binaries for your platform
 You can build binaries for your platform by running the following commands:
