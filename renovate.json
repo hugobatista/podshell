@@ -134,6 +134,25 @@
       "groupName": "security updates",
       "dependencyDashboardApproval": false,
       "minimumReleaseAge": null
+    },
+    {
+      "description": "Python runtime from .python-version: bump to the latest",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "python"
+      ],
+      "matchUpdateTypes": [
+        "major",
+        "minor"
+      ],
+      "groupName": "Python runtime",
+      "automerge": false,
+      "labels": [
+        "dependencies",
+        "python-runtime"
+      ]
     }
   ],
   "platformAutomerge": true,

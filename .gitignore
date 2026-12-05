@@ -2,6 +2,9 @@
 .vscode/*
 .localtests/*
 *.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
 build/
 dist/
 .DS_Store

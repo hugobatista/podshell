@@ -38,7 +38,7 @@ If you prefer, a console version is also available. You can run it with `podshel
 This application is not signed, so you will have to allow it in your security settings. To do so, go to "System Preferences" > "Security & Privacy" > "General" and click on "Open Anyway". You will have to do this only once. Alternatively, you can right click on the application and click on "Open".
 
 ### Run from source
-You can also run the application from source. To do so, you will need to have [Python >=3.7 installed](https://www.python.org/downloads/). Then, you can run the following commands:
+You can also run the application from source. To do so, you will need to have [Python 3.12+ installed](https://www.python.org/downloads/) (the runtime is pinned in `.python-version`). Then, you can run the following commands:
 ```bash
 git clone https://go.hugobatista.com/gh/podshell
 cd podshell
