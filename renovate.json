@@ -136,7 +136,7 @@
       "minimumReleaseAge": null
     },
     {
-      "description": "Python runtime from .python-version: bump to the latest",
+      "description": "Python runtime: atomic runtime + requires-python update; no age gate because the datasources have different timestamps; never automerged",
       "matchDatasources": [
         "docker"
       ],
@@ -152,7 +152,8 @@
       "labels": [
         "dependencies",
         "python-runtime"
-      ]
+      ],
+      "minimumReleaseAge": null
     }
   ],
   "platformAutomerge": true,
