@@ -1,4 +1,4 @@
-[![Lint](https://go.hugobatista.com/gh/podshell/actions/workflows/lint-quick.yml/badge.svg)](https://go.hugobatista.com/gh/podshell/actions/workflows/lint-quick.yml)
+[![Lint](https://go.hugobatista.com/gh/podshell/actions/workflows/lint.yml/badge.svg)](https://go.hugobatista.com/gh/podshell/actions/workflows/lint.yml)
 # PodShell
 <img align="left" src="https://go.hugobatista.com/ghraw/podshell/main/resources/icon128.png" height="50" width="50"/>
 PodShell sychronizes your favorite terminal with your running docker containers or ssh configurations. 
